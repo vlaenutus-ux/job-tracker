@@ -252,7 +252,7 @@ button { -webkit-tap-highlight-color: transparent; }
   var state = {
     data: { opps: null, runs: null, sources: null, seen: null },
     errors: {}, storedAt: {},
-    tab: "roles", q: "", prio: {}, lane: {}, sort: "deadline", showClosed: false,
+    tab: "roles", q: "", prio: {}, lane: {}, sort: "deadline", showClosed: false, hideApplied: false,
     filtersOpen: false, selected: null, toast: null, saving: {}
   };
   var STATUSES = ["New", "Review", "Shortlist", "Apply", "Applied", "Interview", "Hold", "Rejected", "Closed"];
@@ -500,6 +500,7 @@ button { -webkit-tap-highlight-color: transparent; }
     var anyL = Object.keys(state.lane).some(function (k) { return state.lane[k]; });
     var list = opps().filter(function (o) {
       if (!state.showClosed && isClosed(o)) return false;
+      if (state.hideApplied && o["Status"] === "Applied") return false;
       if (anyP && !state.prio[o["Priority"]]) return false;
       if (anyL && !state.lane[o["Match lane"]]) return false;
       if (q) {
@@ -529,6 +530,7 @@ button { -webkit-tap-highlight-color: transparent; }
     Object.keys(state.lane).forEach(function (k) { if (state.lane[k]) n++; });
     if (state.sort !== "deadline") n++;
     if (state.showClosed) n++;
+    if (state.hideApplied) n++;
     return n;
   }
 
@@ -707,7 +709,11 @@ button { -webkit-tap-highlight-color: transparent; }
           h("input", { type: "checkbox", id: "showclosed", checked: state.showClosed ? true : null, onchange: function (e) { state.showClosed = e.target.checked; render(); } }),
           "Show closed and rejected"
         ]),
-        n ? h("button", { class: "chip", type: "button", text: "Clear all", onclick: function () { state.prio = {}; state.lane = {}; state.sort = "deadline"; state.showClosed = false; render(); } }) : null
+        h("label", { class: "toggle" }, [
+          h("input", { type: "checkbox", id: "hideapplied", checked: state.hideApplied ? true : null, onchange: function (e) { state.hideApplied = e.target.checked; render(); } }),
+          "Hide applied"
+        ]),
+        n ? h("button", { class: "chip", type: "button", text: "Clear all", onclick: function () { state.prio = {}; state.lane = {}; state.sort = "deadline"; state.showClosed = false; state.hideApplied = false; render(); } }) : null
       ]);
       main.appendChild(h("div", { class: "panel", id: "panel" }, [pr, ln, sr, tg]));
     }
