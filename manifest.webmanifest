@@ -1,6 +1,6 @@
 {
-  "name": "Job tracker",
-  "short_name": "Job tracker",
+  "name": "Art's Job Search",
+  "short_name": "Job Search",
   "description": "Art's job opportunity tracker",
   "start_url": "./index.html",
   "scope": "./",
