@@ -51,13 +51,14 @@
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 a{color:var(--ac)}h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* header and settings menu */
-header{display:flex;align-items:center;gap:8px;padding:10px 20px;border-bottom:1px solid var(--line)}
+/* solid and always at the top: iOS blurs anything that scrolls under the clock */
+header{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 20px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:25}
 .home{display:flex;align-items:center;gap:12px;flex:1;background:none;border:0;padding:0;text-align:left;min-height:46px}
 .home img{width:42px;height:42px;border-radius:10px;display:block;flex:none}
 .home b{display:block;font-size:19px;line-height:1.2;font-weight:600}
@@ -104,9 +105,9 @@ body.in{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}body.detail-
 /* details */
 .btn{min-height:46px;border:1px solid var(--line);border-radius:9px;padding:0 16px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--bg);color:var(--ink);text-decoration:none;line-height:1.15}
 .btn:hover{border-color:var(--ac)}.btn:disabled{opacity:.45;cursor:default}.btn.go{background:var(--ac);border-color:var(--ac);color:var(--on)}.btn svg{width:18px;height:18px}
-.nx{display:flex;align-items:center;gap:8px;padding:8px 20px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.nx{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 20px 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
 .nx span{flex:1;color:var(--ink2);font-size:15px;white-space:nowrap}.nx .btn{min-height:44px;padding:0 14px}
-.det{display:flex;flex-direction:column;min-height:calc(100dvh - env(safe-area-inset-top,0px))}
+.det{display:flex;flex-direction:column;min-height:100dvh}
 .det .in{flex:1;padding:20px 20px 28px}.det .in>*{max-width:720px}
 .wh{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600}
 .det h2{font-size:21px;line-height:1.2;font-weight:600;margin:12px 0 6px;overflow-wrap:anywhere;outline:0}.sub{color:var(--ink2)}
@@ -129,7 +130,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-l
 .box .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:10px;margin-top:8px}.box .g b{display:block;font-size:22px}.box .g span{font-size:14px;color:var(--ink2)}
 .rows>li{border-bottom:1px solid var(--line);padding:14px 0;font-size:15px}.rows b{font-size:16px}.rows p{color:var(--ink2)}
 .rows details{margin-top:4px;border:0}.rows summary{min-height:44px;font-size:15px}
-.login{max-width:380px;margin:0 auto;padding:12vh 20px 0;text-align:center}.login img{width:88px;border-radius:20px}.login h1{font-size:28px;font-weight:600;margin:18px 0 6px}.login p{color:var(--ink2);margin-bottom:24px}
+.login{max-width:380px;margin:0 auto;padding:calc(12vh + env(safe-area-inset-top,0px)) 20px 0;text-align:center}.login img{width:88px;border-radius:20px}.login h1{font-size:28px;font-weight:600;margin:18px 0 6px}.login p{color:var(--ink2);margin-bottom:24px}
 .gsi{display:flex;justify-content:center;min-height:44px}.login .err{color:var(--red);font-weight:600;margin:16px 0}
 dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:20px;width:min(440px,calc(100vw - 24px));box-shadow:0 20px 60px #0005}
 dialog::backdrop{background:#0007}dialog h2{font-size:20px;font-weight:600;margin:0 0 4px}dialog>p{color:var(--ink2);margin-bottom:14px}
@@ -328,14 +329,14 @@ async function flush(){if(flushing||!SESSION)return;const it=queue()[0];if(!it)r
 function overlay(){queue().forEach(it=>{const p=it.payload,r=(D.opps||[]).find(r=>r["Record ID"]==p.id);if(!r)return;r.Status=stored(p.status);if(v2()&&p.at!==undefined)D.log[p.id]=[r.Status,p.at,p.hold||"",p.reason||""]})}
 function take(o){D={opps:table(o.opps),runs:table(o.runs).filter(r=>isoOf(r.Completed)),src:table(o.sources),seen:table(o.seen),log:{...o.log},api:o.api||1,at:o.at};overlay()}
 async function load(){if(!SESSION||loading||flushing)return;loading=true;const me=SESSION,v=ver;let o=null,fail=null;
- try{o=await api("getAll")}catch(e){fail=e}
+ for(let i=0;i<2;i++){fail=null;try{o=await api("getAll");break}catch(e){fail=e;if(e.auth||offline(e)||SESSION!==me)break;if(!i)await new Promise(r=>setTimeout(r,3000))}}
  loading=false;if(SESSION!==me)return;const manual=S.busy;S.busy=0;
- if(fail){if(fail.auth){signOut("Please sign in again.");return}const was=S.err;S.err=offline(fail)?"offline":"server";if(was!=S.err||manual)draw();if(manual)toast(S.err=="offline"?"Could not sync. You are offline.":"Could not sync. The Google Sheet did not answer.");return}
+ if(fail){if(fail.auth){signOut("Please sign in again.");return}const was=S.err;S.err=offline(fail)?"offline":"server";S.why=fail.message||"";if(was!=S.err||manual)draw();if(manual)toast(S.err=="offline"?"Could not sync. You are offline.":"Could not sync. "+S.why);return}
  if(v!=ver){if(manual)draw();if(!queue().length)load();return} /* a status changed meanwhile: this answer is already old */
  o.at=Date.now();const c={opps:o.opps,runs:o.runs,sources:o.sources,seen:o.seen,log:o.log,api:o.api},s=JSON.stringify(c),same=s==raw&&!S.err;raw=s;S.err="";
  lset(CKEY,JSON.stringify({...c,at:o.at}));take(o);if(!same||manual||S.view=="runs")draw();if(manual)toast("Synced at "+clock(o.at));if(queue().length)flush()}
 function bannerText(){const n=queue().length,w=n&&(S.err||queue()[0].tries)?" "+n+(n==1?" change":" changes")+" waiting to be sent.":"",at=D.at?" Showing data from "+fmt(iso(new Date(D.at)))+", "+clock(D.at)+".":"";
- return S.err=="offline"?"Offline."+at+w:S.err?"The Google Sheet did not answer."+at+w+" The app keeps trying.":w.trim()}
+ return S.err=="offline"?"Offline."+at+w:S.err?"Could not read the Google Sheet."+at+w+" The app keeps trying."+(S.why?" Reason: "+S.why:""):w.trim()}
 
 /* ---------- sign-in ---------- */
 function gateError(m){$("gateErr").textContent=m;$("gateErr").hidden=false;$("gateRetry").hidden=false}
