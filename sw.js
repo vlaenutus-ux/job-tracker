@@ -7,14 +7,15 @@
  * so the redirect flag is stripped.
  */
 
-var CACHE = 'job-tracker-v4';
+var CACHE = 'job-tracker-v5';
 
 var SHELL = [
   './index.html',
   './manifest.webmanifest',
-  './icons/icon-180.png',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/day-180.png',
+  './icons/night-180.png',
+  './icons/night-192.png',
+  './icons/night-512.png'
 ];
 
 /* Rebuilds a response without the redirect flag. */
