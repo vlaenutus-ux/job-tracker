@@ -7,7 +7,7 @@
  * so the redirect flag is stripped.
  */
 
-var CACHE = 'job-tracker-v2';
+var CACHE = 'job-tracker-v3';
 
 var SHELL = [
   './index.html',
