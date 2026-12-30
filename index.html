@@ -30,6 +30,7 @@
   --red: #b4361f;
   --redbg: #fbe6e1;
   --amb: #7d5200;
+  --pos: #1b6b3c;
   --ambbg: #f7e8c4;
 }
 @media (prefers-color-scheme: dark) {
@@ -46,6 +47,7 @@
     --red: #ff9b86;
     --redbg: #43201a;
     --amb: #f1c46a;
+    --pos: #7fd6a0;
     --ambbg: #40320f;
   }
 }
@@ -99,6 +101,11 @@ body.in{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}body.detail-
 .tx{flex:1;display:block}.tx>span{display:block}
 .ti{font-size:16px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.co{overflow-wrap:anywhere}
 .mt{font-size:14.5px;color:var(--ink2);margin-top:1px}.mt b{color:var(--ink);font-weight:600;white-space:nowrap}.soon{color:var(--red);font-weight:600}
+.tx>.last{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}.scs{display:inline-flex;flex-wrap:wrap;gap:0 12px;white-space:nowrap}
+.sc{display:inline-flex;align-items:center;gap:5px;color:var(--ink2)}.sc svg{width:16px;height:16px}.sc.lo{--c:var(--red)}.sc.mid{--c:var(--amb)}.sc.hi{--c:var(--pos)}.mt .sc b,.sc b{color:var(--c,var(--ink2));font-weight:700}
+.dots{display:inline-flex;gap:2px}.dots u{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--c)}.dots .f{background:var(--c)}.dots .h{background:linear-gradient(90deg,var(--c) 50%,transparent 50%)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.det .scs{display:flex;gap:6px 24px;margin-top:10px;font-size:15px}.det .sc{gap:8px}.det .sc svg{width:18px;height:18px}.det .dots{gap:3px}.det .dots u{width:10px;height:10px}
 .lab{display:inline-block;background:var(--soft);color:var(--ac);font-size:13px;font-weight:600;border-radius:6px;padding:0 7px;margin-left:8px;line-height:1.6}
 .lab.back{background:var(--ambbg);color:var(--amb)}
 [aria-current=true] .av:not(.im),[aria-current=true] .lab:not(.back){background:var(--bg)}
@@ -196,7 +203,7 @@ const p2=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+p2(d.getMonth()
 const day=s=>{const[a,b,c]=s.split("-");return new Date(+a,b-1,+c)},fmt=s=>s.slice(0,10).split("-").reverse().join(".");
 const today=()=>iso(new Date()),plus=(n,s=today())=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
 const left=s=>Math.round((day(s)-day(today()))/864e5),clock=x=>{const d=x?new Date(x):new Date();return p2(d.getHours())+":"+p2(d.getMinutes())};
-const ic={gear:'<path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.9H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/>',sheet:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M11 9v12"/>',out:'<path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9"/>',link:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',find:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',sort:'<path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/>',filter:'<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/>',prev:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',sync:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'};
+const ic={fit:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',pot:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',gear:'<path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.9H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/>',sheet:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M11 9v12"/>',out:'<path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9"/>',link:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',find:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',sort:'<path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/>',filter:'<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/>',prev:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',sync:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'};
 const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ic[k]+'</svg>';
 const S={view:"jobs",g:"decide",q:"",soon:0,isnew:0,m:{},sort:{decide:"found",apply:"close",progress:"close",paused:"close",done:"close"},open:null,panel:0,menu:0,more:0,y:0,err:"",busy:0};
 const wide=()=>matchMedia("(min-width:900px)").matches;
@@ -232,15 +239,19 @@ const city=j=>given(j.loc||"").split("(")[0].replace(/, Estonia/,"").replace(/;.
 /* short labels; the full wording from the ad is under More details */
 const work=j=>{const w=given(j.w||"");return !w||/^(unverified|hybrid.office not)/i.test(w)?"":/^on-site.*then hybrid/i.test(w)?"On-site, then hybrid":/^on-site.*mention hybrid/i.test(w)?"On-site or hybrid":/^remote/i.test(w)?(/hybrid/i.test(w)?"Remote or hybrid":/office/i.test(w)?"Remote or office":"Remote"):/^(hybrid|partial)/i.test(w)?"Hybrid":/^on-site/i.test(w)?"On-site":/^office/i.test(w)?"Office":w.split(/[;(]/)[0].trim()};
 const kind=j=>{const e=given(j.e||"");return !e?"":/^full-time/i.test(e)?"Full-time":/^part-time/i.test(e)?"Part-time":/^fixed/i.test(e)?"Fixed-term":e.split(/[;(]/)[0].trim()};
-const dot=a=>uniq(a).join(" · "),fits=j=>"Fit "+esc(j.fit||"–")+" · Potential "+esc(j.pot||"–");
-const head=j=>logo(j.c)+'<span class="tx"><span class="ti">'+esc(j.t)+'</span><span class="co">'+esc(j.c)+label(j)+'</span><span class="mt">'+due(j)+' · '+(j.sal?'<b>'+esc(j.sal)+'</b>':(pay(j)||"Salary not stated"))+'</span><span class="mt">'+dot([esc(city(j)),esc(work(j)),fits(j)])+'</span></span>';
+const dot=a=>uniq(a).join(" · "),lvl=n=>n>=7?["hi","high"]:n>=5?["mid","medium"]:["lo","low"];
+/* score out of 10: five dots (each worth 2, half dots for odd scores), color and number */
+const meter=(k,name,v,long)=>{const n=parseFloat(v),ok=n>=0&&n<=10,[c,w]=ok?lvl(n):["",""];
+ return '<span class="sc '+c+'">'+svg(k)+(long?'<span class="nm">'+name+'</span>':'<span class="vh">'+name+' </span>')+(ok?'<span class="dots" aria-hidden="true">'+[1,2,3,4,5].map(i=>'<u class="'+(n>=2*i?"f":n>=2*i-1?"h":"")+'"></u>').join("")+'</span><b>'+n+'</b><span class="vh"> of 10, '+w+'</span>':'<b>–</b>')+'</span>'};
+const fits=(j,long)=>'<span class="scs">'+meter("fit","Fit",j.fit,long)+meter("pot","Potential",j.pot,long)+'</span>';
+const head=j=>logo(j.c)+'<span class="tx"><span class="ti">'+esc(j.t)+'</span><span class="co">'+esc(j.c)+label(j)+'</span><span class="mt">'+due(j)+' · '+(j.sal?'<b>'+esc(j.sal)+'</b>':(pay(j)||"Salary not stated"))+'</span><span class="mt last"><span>'+dot([esc(city(j)),esc(work(j))])+'</span>'+fits(j)+'</span></span>';
 const parts=x=>x.split(/;\s*(?![^(]*\))/).map(p=>p.trim()).filter(Boolean).map(p=>p[0].toUpperCase()+p.slice(1));
 const lines=x=>parts(x).map(esc).join("<br>");
 const sec=(t,x,c)=>{if(!x)return"";const p=parts(x);return '<div class="sec '+(c||"")+'"><h3>'+t+'</h3>'+(p.length>1?'<ul class="pts">'+p.map(y=>'<li>'+esc(y.replace(/\.$/,""))+'</li>').join("")+'</ul>':'<p>'+esc(p[0])+'</p>')+'</div>'};
 function detail(j,L){const i=L.findIndex(x=>x.id==j.id),db=j.db&&!/^none/i.test(j.db),b=(BTN[j.s]||[]).filter(s=>v2()||s!="Offer"),miss=[!j.sal&&!pay(j)&&"salary",!work(j)&&"work type",!kind(j)&&"contract"].filter(Boolean),
  full=[["Salary",note(j.sf),j.sal],["Location",j.loc,city(j)+", Estonia"],["Work",note(j.w),work(j)],["Contract",note(j.e),kind(j)]].filter(([,v,s])=>v&&v!=s);
  return '<article class="det" aria-label="Job details"><div class="nx"><button type="button" class="btn back1" data-a="close">'+svg("prev")+'List</button><span>'+(i<0?"":i+1+" of "+L.length)+'</span><button type="button" class="btn" data-a="step" data-n="-1"'+(i<1?" disabled":"")+'>'+svg("prev")+'Prev</button><button type="button" class="btn" data-a="step" data-n="1"'+(i<0||i>L.length-2?" disabled":"")+'>Next'+svg("next")+'</button></div>'+
- '<div class="in"><div class="wh">'+logo(j.c)+'<span>'+esc(j.c)+label(j)+'</span></div><h2 id="jt" tabindex="-1">'+esc(j.t)+'</h2><p class="sub">'+dot([due(j),fits(j),esc(j.m)])+'</p>'+
+ '<div class="in"><div class="wh">'+logo(j.c)+'<span>'+esc(j.c)+label(j)+'</span></div><h2 id="jt" tabindex="-1">'+esc(j.t)+'</h2><p class="sub">'+dot([due(j),esc(j.m)])+'</p>'+fits(j,1)+
  '<ul class="facts">'+uniq([j.sal||pay(j),city(j),work(j),kind(j)]).map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+
  '<p class="src">'+esc(j.src||"Source not stated")+', '+(j.p?"posted "+fmt(j.p):"posting date not stated")+(miss.length?'<br>Not stated: '+miss.join(", "):"")+(j.reason?'<br>Reason: '+esc(j.reason):"")+'</p>'+
  (/^https:/.test(j.u||"")?'<a class="btn" href="'+esc(j.u)+'" target="_blank" rel="noopener">Open job ad '+svg("link")+'</a>':"")+
